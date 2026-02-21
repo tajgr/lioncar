@@ -1,0 +1,27 @@
+{
+    "version": 2,
+    "robot": {
+        "modules": {
+
+            "platform": {
+                "driver": "lioncar:LionCar",
+                "in": [],
+                "out": [],
+                "init": {}
+            },
+            "timer": {
+                "driver": "timer",
+                "in": [],
+                "out": [
+                    "tick"
+                ],
+                "init": {
+                    "sleep": 0.1
+                }
+            }
+        },
+        "links": [
+            ["timer.tick", "platform.tick"]
+        ]
+    }
+}
