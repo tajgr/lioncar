@@ -1,0 +1,38 @@
+{
+    "version": 2,
+    "robot": {
+        "modules": {
+
+            "app": {
+                "driver": "go:Go",
+                "in": [],
+                "out": [],
+                "init": {
+                  "timeout": 2
+                }
+            },
+
+            "platform": {
+                "driver": "lioncar:LionCar",
+                "in": [],
+                "out": [],
+                "init": {}
+            },
+            "timer": {
+                "driver": "timer",
+                "in": [],
+                "out": [
+                    "tick"
+                ],
+                "init": {
+                    "sleep": 0.1
+                }
+            }
+        },
+        "links": [
+            ["timer.tick", "platform.tick"],
+            ["timer.tick", "app.tick"],
+            ["app.desired_speed", "platform.desired_speed"]
+        ]
+    }
+}
