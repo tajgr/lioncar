@@ -27,12 +27,21 @@
                 "init": {
                     "sleep": 0.1
                 }
+            },
+
+            "serial": {
+                "driver": "serial",
+                "in": ["raw"],
+                "out": ["raw"],
+                "init": {"port": "/dev/serial0", "speed": 115200}
             }
+
         },
         "links": [
             ["timer.tick", "platform.tick"],
             ["timer.tick", "app.tick"],
-            ["app.desired_speed", "platform.desired_speed"]
+            ["app.desired_speed", "platform.desired_speed"],
+            ["platform.command", "serial.raw"]
         ]
     }
 }
