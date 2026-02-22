@@ -29,9 +29,13 @@ class LionCar(Node):
         # TODO some simple PI based on pose3d
         speed, angular_speed = desired_speed
         speed = math.copysign(max(abs(speed), self.max_speed), speed)
-        radius = speed/angular_speed
-        speed_left = angular_speed * (radius - self.robot_width / 2)
-        speed_right = angular_speed * (radius + self.robot_width / 2)
+        if angular_speed != 0:
+            radius = speed/angular_speed
+            speed_left = angular_speed * (radius - self.robot_width / 2)
+            speed_right = angular_speed * (radius + self.robot_width / 2)
+        else:
+            speed_left = speed
+            speed_right = speed
         self.pwm_speed = [speed_left, speed_right]
 
     def send_speed(self):
