@@ -1,0 +1,47 @@
+{
+    "version": 2,
+    "robot": {
+        "modules": {
+
+            "app": {
+                "driver": "go:Go",
+                "in": [],
+                "out": [],
+                "init": {
+                  "timeout": 2
+                }
+            },
+
+            "platform": {
+                "driver": "lioncar:LionCar",
+                "in": [],
+                "out": [],
+                "init": {}
+            },
+            "timer": {
+                "driver": "timer",
+                "in": [],
+                "out": [
+                    "tick"
+                ],
+                "init": {
+                    "sleep": 0.1
+                }
+            },
+
+            "serial": {
+                "driver": "serial",
+                "in": ["raw"],
+                "out": ["raw"],
+                "init": {"port": "/dev/ttyAMA0", "speed": 115200}
+            }
+
+        },
+        "links": [
+            ["timer.tick", "platform.tick"],
+            ["timer.tick", "app.tick"],
+            ["app.desired_speed", "platform.desired_speed"],
+            ["platform.command", "serial.raw"]
+        ]
+    }
+}
