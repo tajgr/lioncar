@@ -33,7 +33,7 @@
                 "driver": "serial",
                 "in": ["raw"],
                 "out": ["raw"],
-                "init": {"port": "/dev/serial0", "speed": 115200}
+                "init": {"port": "/dev/ttyAMA0", "speed": 115200}
             }
 
         },

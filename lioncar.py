@@ -45,6 +45,6 @@ class LionCar(Node):
             "L": left,
             "R": right
         }
-        payload_bytes = (json.dumps(command) + "\n").encode('utf-8')
+        payload_bytes = json.dumps(command).encode() + b'\n'
         self.publish("command", payload_bytes)
 
